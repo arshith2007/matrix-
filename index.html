@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Lab: Image Transformation and Pixel Manipulation</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Matrix Lab</h1>
+  <p>Transform images with 3×3 matrices, convolution kernels and colour matrices. Hover the result to inspect pixels.</p>
+</header>
+<main>
+<aside>
+  <section>
+    <h2>Image</h2>
+    <input type="file" id="file" accept="image/*">
+    <button id="sample" type="button">Use sample image</button>
+  </section>
+
+  <section>
+    <h2>Geometric transform</h2>
+    <p class="formula">[x′, y′, 1]ᵀ = M · [x, y, 1]ᵀ</p>
+    <div id="matrix" class="grid3"></div>
+    <label>Translate X <input type="range" id="tx" min="-300" max="300" value="0"></label>
+    <label>Translate Y <input type="range" id="ty" min="-300" max="300" value="0"></label>
+    <label>Rotate (°) <input type="range" id="rot" min="-180" max="180" value="0"></label>
+    <label>Scale X <input type="range" id="sx" min="0.2" max="3" step="0.05" value="1"></label>
+    <label>Scale Y <input type="range" id="sy" min="0.2" max="3" step="0.05" value="1"></label>
+    <label>Shear X <input type="range" id="shx" min="-1" max="1" step="0.05" value="0"></label>
+    <label>Shear Y <input type="range" id="shy" min="-1" max="1" step="0.05" value="0"></label>
+    <label class="check"><input type="checkbox" id="fx"> Flip horizontal</label>
+    <label class="check"><input type="checkbox" id="fy"> Flip vertical</label>
+    <button id="resetGeo" type="button">Reset matrix</button>
+  </section>
+
+  <section>
+    <h2>Colour matrix</h2>
+    <select id="cpreset">
+      <option value="none">None</option>
+      <option value="gray">Grayscale</option>
+      <option value="sepia">Sepia</option>
+      <option value="invert">Invert</option>
+    </select>
+    <label>Brightness <input type="range" id="bright" min="-100" max="100" value="0"></label>
+    <label>Contrast <input type="range" id="contrast" min="-100" max="100" value="0"></label>
+  </section>
+
+  <section>
+    <h2>Convolution kernel</h2>
+    <select id="kpreset"></select>
+    <div id="kernel" class="grid3"></div>
+    <div class="row">
+      <label>Divisor <input type="number" id="kdiv" value="1" step="any"></label>
+      <label>Bias <input type="number" id="kbias" value="0" step="any"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Saved presets (IndexedDB)</h2>
+    <div class="row">
+      <input type="text" id="pname" placeholder="Preset name">
+      <button id="save" type="button">Save preset</button>
+    </div>
+    <ul id="presets"></ul>
+  </section>
+</aside>
+
+<div class="stage">
+  <div class="views">
+    <figure><figcaption>Original</figcaption><canvas id="orig"></canvas></figure>
+    <figure><figcaption>Result</figcaption><canvas id="out"></canvas></figure>
+  </div>
+  <p id="inspect" class="inspect">Hover over the result to inspect a pixel.</p>
+  <p id="msg" class="msg" role="status"></p>
+  <button id="download" type="button">Download result (PNG)</button>
+</div>
+</main>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
